@@ -1,0 +1,6 @@
+data/
+checkpoints/
+train_log/
+confusion_matrix.png
+__pycache__/
+*.pth

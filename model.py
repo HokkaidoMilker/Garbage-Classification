@@ -12,6 +12,7 @@ def build_model(pretrained=True, freeze_backbone=True):
     freeze_backbone: 是否冻结卷积部分,只训练新替换的全连接层
                       (数据量小的时候冻结骨干网络能有效防止过拟合,也训练得更快)
     """
+
     weights = models.ResNet18_Weights.DEFAULT if pretrained else None
     model = models.resnet18(weights=weights)
 

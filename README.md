@@ -1,4 +1,4 @@
-# 垃圾分类识别系统(ResNet18 迁移学习 + 网页 Demo)
+# 垃圾分类识别系统(ResNet18 迁移学习 + Streamlit 网页 Demo)
 
 ## 项目背景
 
@@ -25,7 +25,7 @@ garbage_classification/
 ├── train.py               # 训练脚本
 ├── evaluate.py             # 在测试集上评估,输出分类报告和混淆矩阵
 ├── predict.py               # 命令行:对单张图片做预测
-├── app.py                    # Gradio网页Demo
+├── app.py                    # Streamlit网页Demo
 ├── requirements.txt
 └── checkpoints/               # 训练好的模型权重(best_model.pth)会保存在这里
 ```
@@ -37,6 +37,8 @@ pip install -r requirements.txt
 ```
 
 ## 2. 下载数据集
+
+> 数据集本身不包含在本仓库里(体积大且不应重新分发 Kaggle 上的原始数据),需要自己下载。
 
 用的是 Kaggle 上的 [Garbage Classification](https://www.kaggle.com/datasets/asdasdasasdas/garbage-classification) 数据集,
 6 个类别(cardboard/glass/metal/paper/plastic/trash),共约 2500 张图片。
@@ -92,20 +94,9 @@ python predict.py 图片路径.jpg
 ## 7. 网页 Demo
 
 ```bash
-python app.py
+streamlit run app.py
 ```
 
-启动后打开终端打印的本地网址,上传一张垃圾照片就能实时看到预测结果和各类别置信度。
+启动后浏览器会自动打开(默认 http://localhost:8501 ),上传一张垃圾照片就能实时看到预测结果和各类别置信度。
 
-## 面试可以讲的点
-
-- **为什么用迁移学习而不是从零训练**:数据量只有2500多张,从零训练容易过拟合;ResNet18 在 ImageNet
-  上学到的底层特征(边缘、纹理、形状)是通用的,冻结卷积层只微调最后的全连接层,既能减少过拟合风险,
-  又能大幅减少训练时间和算力需求,这也是工业界做小样本图像分类的常规思路。
-- **为什么做数据增强**:随机翻转、旋转、颜色抖动能让模型见到更多样的样本,缓解数据量不足的问题。
-- **为什么用早停 + 保存最优模型而不是固定训练轮数**:避免训练轮数选多了过拟合、选少了欠拟合,
-  用验证集表现自动决定什么时候停,更符合实际工程做法。
-- **为什么不只看准确率,还要看混淆矩阵**:准确率是整体指标,掩盖了类别不均衡(比如trash类图片明显更少)
-  和类别间混淆的问题,混淆矩阵能定位到具体是哪两类容易分错,方便针对性改进(比如对某一类做更多数据增强)。
-- **落地方式**:训练完的模型不只是躺在.pth文件里,而是包了一层 Gradio 做成能实际操作的网页,
-  面试时可以直接现场演示上传图片出结果。
+> 仓库里已经带了训练好的 `checkpoints/best_model.pth`,clone 下来装好依赖直接就能跑 Demo,不需要自己重新训练。

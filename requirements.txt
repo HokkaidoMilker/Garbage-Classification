@@ -1,6 +1,7 @@
-torch
-torchvision
-scikit-learn
-matplotlib
-gradio
-pillow
+torch>=2.13.0
+torchvision>=0.28.0
+scikit-learn>=1.9.0
+matplotlib>=3.11.0
+tensorboard>=2.21.0
+streamlit>=1.60.0
+pillow>=12.2.0
